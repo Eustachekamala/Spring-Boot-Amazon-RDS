@@ -24,45 +24,7 @@ This application provides a RESTful API for managing products in a MySQL databas
 
 ### System Architecture
 
-``
-┌─────────────────────────────────────────────────────────────┐
-│                      Client Layer                           │
-│                   (REST API Client)                         │
-└────────────────────┬────────────────────────────────────────┘
-                     │ HTTP Requests/Responses
-┌────────────────────▼────────────────────────────────────────┐
-│                  Spring Boot Application                    │
-│                                                             │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │          ProductController (REST Endpoints)          │  │
-│  │  - POST /product  (Create)                           │  │
-│  │  - GET /products  (Read All)                         │  │
-│  └──────────────────┬───────────────────────────────────┘  │
-│                     │                                       │
-│  ┌──────────────────▼───────────────────────────────────┐  │
-│  │       Spring Data JPA Repository Layer               │  │
-│  │       (ProductRepository - JpaRepository)            │  │
-│  └──────────────────┬───────────────────────────────────┘  │
-│                     │                                       │
-│  ┌──────────────────▼───────────────────────────────────┐  │
-│  │     Hibernate ORM (Object-Relational Mapping)        │  │
-│  └──────────────────┬───────────────────────────────────┘  │
-└────────────────────┬────────────────────────────────────────┘
-                     │ JDBC/MySQL Protocol
-┌────────────────────▼────────────────────────────────────────┐
-│                    AWS RDS Instance                         │
-│                   MySQL Database                            │
-│                                                             │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │              Products Table                          │  │
-│  │  - id (Primary Key)                                 │  │
-│  │  - name                                             │  │
-│  │  - description                                      │  │
-│  │  - price                                            │  │
-│  │  - quantity                                         │  │
-│  └──────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-``
+![System Architecture](src/main/resources/images/springboot-rds.jpg)
 
 ## Tech Stack
 
